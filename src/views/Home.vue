@@ -98,7 +98,7 @@
 
       <div class="hero-text">
         <h1 class="title-site">
-          Dorata Hill <span class="nowrap">Khao Yai</span>
+          Dorata Hill <span class="nowrap">Khao Yai</span> — {{ t("home.seoHeading") }}
         </h1>
         <p class="tag">{{ t("home.heroTag") }}</p>
         <div class="cta">
