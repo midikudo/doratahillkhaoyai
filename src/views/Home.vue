@@ -14,7 +14,8 @@
               <img
                 :src="s.file_path || s"
                 :alt="s.alt_text || `slide ${i + 1}`"
-                loading="lazy"
+                :loading="i === 0 ? 'eager' : 'lazy'"
+                :fetchpriority="i === 0 ? 'high' : 'auto'"
               />
               <div class="caption" v-if="s.alt_text">{{ s.alt_text }}</div>
             </div>
