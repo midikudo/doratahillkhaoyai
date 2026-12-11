@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory} from 'vue-router'
+import { applySeo } from '../seo.js'
 
 // Lazy imports
 const UnderConstruction = () => import('../views/UnderConstruction.vue')
@@ -67,9 +68,8 @@ function hasToken() {
   return !!localStorage.getItem('adm_token')
 }
 // อัปเดตชื่อหน้า
-router.afterEach((to) => {
-  const base = 'Pool Villa'
-  document.title = to.meta?.title ? `${to.meta.title} • ${base}` : base
+router.afterEach((to, from, failure) => {
+  if (!failure) applySeo(to)
 })
 
 // <<< ใส่ guard ตรงนี้ >>>

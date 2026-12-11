@@ -14,7 +14,8 @@
     </div>
     <!-- <footer class="footer">
       <small>© {{ year }} Pool Villa — All rights reserved</small>
-    </footer> -->
+    </footer>
+  <AnalyticsConsent /> -->
   </div>
 
   <footer class="footer pt-3">
@@ -43,6 +44,7 @@
 import { RouterLink, RouterView } from "vue-router";
 import { onMounted } from "vue";
 import NavBar from "@/components/NavBar.vue";
+import AnalyticsConsent from "@/components/AnalyticsConsent.vue";
 import { useRouter } from 'vue-router'
 const router = useRouter();
 const logoImg = new URL("./assets/logo.jpg", import.meta.url).href;

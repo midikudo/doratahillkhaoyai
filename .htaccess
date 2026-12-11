@@ -4,6 +4,9 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
+  # Serve generated SEO HTML without redirecting public route URLs.
+  RewriteRule ^(rooms|facilities|activities|contact|reviews)/?$ $1/index.html [L]
+
   # อย่าแตะไฟล์/โฟลเดอร์จริง
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -13,7 +16,7 @@ Options -MultiViews
   RewriteCond %{REQUEST_URI} !^/(api|uploads)(/|$)
 
   # ที่เหลือทั้งหมดให้ส่ง index.html กลับไป
-  RewriteRule . /index.html [L]
+  RewriteRule . /spa.html [L]
 </IfModule>
 
 # ใช้ในบางโฮสต์ที่ไม่เปิด mod_rewrite (อย่างใดอย่างหนึ่ง)

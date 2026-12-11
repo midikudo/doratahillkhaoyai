@@ -1,6 +1,7 @@
 // import { createApp } from 'vue'
 // import App from './App.vue'
 // import router from './router'
+import { installAnalytics } from './analytics.js'
 // import './assets/main.css'
 
 // createApp(App).use(router).mount('#app')
@@ -18,6 +19,7 @@ const pinia = createPinia()
 
 // ⬇️ ต้อง .use(pinia) ก่อนอะไรก็ตามที่จะใช้ store
 app.use(pinia)
+installAnalytics(router)
 app.use(router)
 app.use(i18n)
 app.mount('#app')
