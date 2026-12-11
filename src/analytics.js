@@ -1,5 +1,5 @@
 // Analytics is opt-in. Never include form values, URLs with queries, or contact details.
-const id = import.meta.env.VITE_GA_MEASUREMENT_ID || ''
+const id = import.meta.env?.VITE_GA_MEASUREMENT_ID || ''
 const allowed = new Set(['home','rooms','room-detail','facilities','activities','contact','reviews','booking'])
 let active = false
 let current = null
@@ -35,13 +35,13 @@ function page() {
   if (current.name === 'room-detail') send('view_room')
 }
 function activate() {
-  if (active || !/^G-[A-Z0-9]+$/.test(id) || !import.meta.env.PROD) return
+  if (active || !current || !allowed.has(String(current.name)) || !/^G-[A-Z0-9]+$/.test(id) || !import.meta.env?.PROD) return
   window['ga-disable-' + id] = false
   if (!window.gtag) {
     window.dataLayer = window.dataLayer || []
     window.gtag = function () { window.dataLayer.push(arguments) }
     window.gtag('js', new Date())
-    window.gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: location.origin + '/', page_referrer: '' })
+    window.gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: location.origin + '/', page_referrer: '', cookie_flags: 'SameSite=Lax;Secure' })
     const script = document.createElement('script')
     script.async = true
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id)
@@ -65,7 +65,13 @@ export function installAnalytics(router) {
   router.afterEach((to, from, failure) => {
     if (failure) return
     current = to
-    if (!allowed.has(String(to.name))) lastPage = null
+    if (!allowed.has(String(to.name))) {
+      lastPage = null
+      active = false
+      window['ga-disable-' + id] = true
+      return
+    }
+    if (analyticsConsent() === 'yes') activate()
     page()
   })
   document.addEventListener('click', e => {
