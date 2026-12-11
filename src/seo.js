@@ -35,6 +35,40 @@ function meta(attribute, key, value) {
   el.setAttribute('content', value)
 }
 
+const lodging = {
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  '@id': origin + '/#lodging',
+  name: brand,
+  url: origin + '/',
+  description: pages.home[1],
+  telephone: '+66 61 919 9596',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '398 ตำบลโป่งตาลอง',
+    addressLocality: 'ปากช่อง',
+    addressRegion: 'นครราชสีมา',
+    postalCode: '30130',
+    addressCountry: 'TH'
+  },
+  hasMap: 'https://maps.app.goo.gl/rrjUfUcSoekKUMPHA'
+}
+
+function applyStructuredData(name) {
+  let script = document.getElementById('dorata-structured-data')
+  if (!['home', 'contact'].includes(name)) {
+    script?.remove()
+    return
+  }
+  if (!script) {
+    script = document.createElement('script')
+    script.id = 'dorata-structured-data'
+    script.type = 'application/ld+json'
+    document.head.appendChild(script)
+  }
+  script.textContent = JSON.stringify(lodging)
+}
+
 export function applySeo(to) {
   const name = String(to.name || '')
   const isAdmin = /^\/admin(?:\/|$)/i.test(to.path)
@@ -64,4 +98,5 @@ export function applySeo(to) {
   meta('property', 'og:url', indexable ? url : null)
   meta('property', 'og:type', indexable ? 'website' : null)
   meta('property', 'og:site_name', indexable ? brand : null)
+  applyStructuredData(indexable ? name : '')
 }
