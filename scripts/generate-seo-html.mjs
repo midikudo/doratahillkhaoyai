@@ -23,6 +23,7 @@ function render(name, path) {
 }
 
 // Preserve the original SPA shell for dynamic routes, admin and error pages.
+await writeFile(resolve(dist, '.htaccess'), await readFile(resolve('.htaccess'), 'utf8'))
 await writeFile(resolve(dist, 'spa.html'), template.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>'))
 for (const [name, path] of Object.entries(routes)) {
   const dir = resolve(dist, path)
