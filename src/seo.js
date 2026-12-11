@@ -1,7 +1,7 @@
 // Public page SEO configuration; keep the production origin under review before deployment.
-const origin = 'https://doratahillkhaoyai.com'
-const brand = 'Dorata Hill Khao Yai'
-const pages = {
+export const origin = 'https://doratahillkhaoyai.com'
+export const brand = 'Dorata Hill Khao Yai'
+export const pages = {
   "home": [
     "พูลวิลล่าเขาใหญ่ สำหรับครอบครัวและกลุ่มเพื่อน",
     "Dorata Hill Khao Yai พูลวิลล่าสไตล์คาเฟ่ บรรยากาศส่วนตัวสำหรับครอบครัวและกลุ่มเพื่อน ดูข้อมูลที่พักและช่องทางติดต่อจอง"
@@ -35,7 +35,7 @@ function meta(attribute, key, value) {
   el.setAttribute('content', value)
 }
 
-const lodging = {
+export const lodging = {
   '@context': 'https://schema.org',
   '@type': 'LodgingBusiness',
   '@id': origin + '/#lodging',
