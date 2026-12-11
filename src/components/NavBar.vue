@@ -42,7 +42,7 @@
 
         <div style="height:60px; text-align:center;width: 4px;background-color: #3333337d;border-radius: 20px;"></div>
 
-        <div style="text-align:center; padding:4px;width:auto; cursor: pointer" @click="$refs.ck.open()">
+        <div style="text-align:center; padding:4px;width:auto; cursor: pointer" data-analytics-event="check_availability" @click="$refs.ck.open()">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                aria-hidden="true" width="16" height="16" stroke="#7aa63a"
                class="main-grid-item-icon" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
@@ -54,7 +54,7 @@
 
         <div style="height:60px; text-align:center;width: 4px;background-color: #3333337d;border-radius: 20px;"></div>
 
-        <div @click="goPage" style="text-align:center; padding:4px; cursor: pointer">
+        <div data-analytics-event="click_booking" @click="goPage" style="text-align:center; padding:4px; cursor: pointer">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                width="16" height="16" class="main-grid-item-icon"
                fill="none" stroke="#7aa63a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
@@ -76,7 +76,7 @@
         <a
           :href="bookingHref"
           class="btn-book book-mobile"
-          @click="$refs.bk.open()"
+          data-analytics-event="click_booking" @click="$refs.bk.open()"
         >
           {{ t('actions.book') }}
         </a>
@@ -106,7 +106,7 @@
         <a
           :href="bookingHref"
           class="btn-book book-desktop"
-          @click="$refs.bk.open()"
+          data-analytics-event="click_booking" @click="$refs.bk.open()"
         >
           {{ t('actions.book') }}
         </a>
@@ -143,7 +143,7 @@
         </nav>
 
         <div class="drawer-footer">
-          <a :href="bookingHref" class="btn-book wide">{{ t('actions.book') }}</a>
+          <a :href="bookingHref" class="btn-book wide" data-analytics-event="click_booking">{{ t('actions.book') }}</a>
         </div>
       </aside>
     </div>
