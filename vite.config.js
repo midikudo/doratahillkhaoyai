@@ -6,7 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig(({ mode }) => ({
   base: '/', 
-  plugins: [vue(), vueDevTools()],
+  plugins: [vue(), ...(mode === 'development' ? [vueDevTools()] : [])],
   server: {
     proxy: {
       '/api': {
