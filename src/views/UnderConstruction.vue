@@ -168,11 +168,11 @@ const PHONE_DISPLAY = "061 919 9596";
 const PHONE_RAW = "+6661 919 9596";
 const NAME_RAW = "Dorata Hill Khao Yai ";
 const MAP_LINK = "https://maps.google.com/?q=Pool%20Villa";
-const localImg1 = new URL("../assets/images/S__1040455_0-1761584103338-moc6vn.webp", import.meta.url)
+const localImg1 = new URL("../assets/images/S__1040429_0-1761584108102-f9z454.webp", import.meta.url)
   .href;
 const localImg2 = new URL("../assets/images/S__1040428_0-1761584104942-xk7h51.webp", import.meta.url)
   .href;
-const localImg3 = new URL("../assets/images/S__1040448_0-1761584123537-5zbk1v.webp", import.meta.url)
+const localImg3 = new URL("../assets/images/S__1040430_0-1761584110789-m93elr.webp", import.meta.url)
   .href;
 
 const images = [localImg1, localImg2, localImg3];
