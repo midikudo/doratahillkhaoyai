@@ -12,6 +12,7 @@
   "home": {
     "articlesTitle":"Good articles / stories from Dorata",
     "siteTitle": "Dorata Hill Khao Yai",
+    "seoHeading": "Private Pool Villa",
     "tagline": "A cozy private pool villa nestled in Khao Yai for families and friends to truly unwind.",
     "roomsTitle": "Our Villas",
     "noRooms": "No rooms yet",
@@ -46,10 +47,10 @@
     "backToList":"back",
     "viewPhotos":"view Photos",
     "searchPlaceholder":"Search..",
-     "title":"Our house"
+     "title":"Our Khao Yai Pool Villas"
   },
   "activities":{
-    "title":"Activities",
+    "title":"Activities and Nearby Attractions in Khao Yai",
     "inhouse":"Activity in house",
     "searchActivity":"Search..",
     "nearby":"Near By",
@@ -57,7 +58,7 @@
     "next":"Next"
   },
   "contact": {
-    "title": "Contact Us",
+    "title": "Contact and Book Your Khao Yai Pool Villa",
     "phone": "Phone",
     "addLine": "Add LINE",
     "map": "View Map",

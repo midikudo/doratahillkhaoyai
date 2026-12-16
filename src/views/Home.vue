@@ -14,7 +14,8 @@
               <img
                 :src="s.file_path || s"
                 :alt="s.alt_text || `slide ${i + 1}`"
-                loading="lazy"
+                :loading="i === 0 ? 'eager' : 'lazy'"
+                :fetchpriority="i === 0 ? 'high' : 'auto'"
               />
               <div class="caption" v-if="s.alt_text">{{ s.alt_text }}</div>
             </div>
@@ -70,7 +71,7 @@
         </a>
 
         <!-- เช็ควันว่าง -->
-        <a class="quick-item" href="#" @click.prevent="$refs.ck.open()">
+        <a class="quick-item" href="#" data-analytics-event="check_availability" @click.prevent="$refs.ck.open()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm1 4h-2v6l5 3 .9-1.8-3.9-2.2V7Z"
@@ -83,7 +84,7 @@
         </a>
 
         <!-- ติดต่อจอง -->
-        <button class="quick-item" type="button" @click.prevent="goPage()">
+        <button class="quick-item" type="button" data-analytics-event="click_booking" @click.prevent="goPage()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2Zm13 7H4v10h16V9Z"
@@ -98,7 +99,7 @@
 
       <div class="hero-text">
         <h1 class="title-site">
-          Dorata Hill <span class="nowrap">Khao Yai</span>
+          Dorata Hill <span class="nowrap">Khao Yai</span> — {{ t("home.seoHeading") }}
         </h1>
         <p class="tag">{{ t("home.heroTag") }}</p>
         <div class="cta">
@@ -133,7 +134,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -223,7 +224,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -304,7 +305,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -439,7 +440,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -517,7 +518,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -712,7 +713,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />

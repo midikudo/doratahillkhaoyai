@@ -1,0 +1,31 @@
+name: SEO QA
+on:
+  push:
+    branches: [feature/dorata-seo-analytics]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev
+      - run: npm audit
+      - run: node scripts/verify-i18n.mjs
+      - run: node scripts/verify-analytics.mjs
+      - run: npm run build
+      - run: grep -q -R -F 'G-N6KLFD99ZP' dist/assets
+      - run: node scripts/verify-seo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-build-preview
+          path: dist/
+          include-hidden-files: true
