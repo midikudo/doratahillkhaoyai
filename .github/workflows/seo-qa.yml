@@ -17,6 +17,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm audit --omit=dev
+      - run: npm audit
+      - run: node scripts/verify-i18n.mjs
       - run: node scripts/verify-analytics.mjs
       - run: npm run build
       - run: grep -q -R -F 'G-N6KLFD99ZP' dist/assets
