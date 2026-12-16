@@ -76,7 +76,7 @@ function activate() {
   active = true
   page()
 }
-export function analyticsConfigured() { return /^G-[A-Z0-9]+$/.test(id) && !!import.meta.env?.PROD && typeof location !== 'undefined' && productionHosts.has(location.hostname) }
+export function analyticsConfigured() { return /^G-[A-Z0-9]+$/.test(id) && !!import.meta.env?.PROD && typeof location !== 'undefined' && location.protocol === 'https:' && productionHosts.has(location.hostname) }
 export function analyticsConsent() { try { return localStorage.getItem(consentKey) } catch { return null } }
 export function setAnalyticsConsent(value) {
   try { localStorage.setItem(consentKey, value ? 'yes' : 'no') } catch {}
