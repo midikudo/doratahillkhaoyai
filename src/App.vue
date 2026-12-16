@@ -14,9 +14,10 @@
     </div>
     <!-- <footer class="footer">
       <small>© {{ year }} Pool Villa — All rights reserved</small>
-    </footer>
-  <AnalyticsConsent /> -->
+    </footer> -->
   </div>
+
+  <AnalyticsConsent />
 
   <footer class="footer pt-3">
     <div class="container-fluid">
