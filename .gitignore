@@ -38,3 +38,5 @@ __screenshots__/
 .env
 .env.*
 !.env.example
+# Public GA4 measurement ID only; secrets must remain local
+!.env.production
