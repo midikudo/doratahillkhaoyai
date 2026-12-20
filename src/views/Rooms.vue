@@ -108,7 +108,7 @@
 
           <div class="meta">
             <h3 class="title" v-if="lang=='th'">{{ r.name_th }}</h3>
-            <h3 class="title" v-if="lang=='en'">{{ r.name_en }}</h3>
+            <h3 class="title" v-if="lang=='en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -117,8 +117,8 @@
             </p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             >
             </p>
 

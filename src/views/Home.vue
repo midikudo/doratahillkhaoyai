@@ -179,7 +179,7 @@
 
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -187,8 +187,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
 
             <RouterLink
@@ -268,7 +268,7 @@
           </section>
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -276,8 +276,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
           </div>
         </article>
@@ -350,7 +350,7 @@
 
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -358,8 +358,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
             <RouterLink :to="{ name: 'activities' }" class="link">{{
               t("common.details")
@@ -384,7 +384,7 @@
           <img v-if="r.image" :src="r.image" :alt="r.title" loading="lazy" />
           <div class="meta">
             <h3 v-if="r.title_th && lang === 'th'">{{ r.title_th }}</h3>
-            <h3 v-if="r.title_en && lang === 'en'">{{ r.title_en }}</h3>
+            <h3 v-if="(r.title_en || r.title_th) && lang === 'en'">{{ r.title_en || r.title_th }}</h3>
             <p class="desc" v-if="r.body_th && lang === 'th'">
               {{ r.body_th }}
             </p>
@@ -757,7 +757,7 @@
           </section>
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -765,8 +765,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
           </div>
         </article>
@@ -922,9 +922,6 @@ const lang = computed(() => locale.value);
 const visiblePosts = computed(() =>
   Array.isArray(posts.value) ? posts.value : []
 );
-watch(locale, (v) => {
-  lang.value = v;
-});
 const atts = ref([]);
 const loadingAtt = ref(false);
 const errAtt = ref("");
