@@ -14,7 +14,8 @@
               <img
                 :src="s.file_path || s"
                 :alt="s.alt_text || `slide ${i + 1}`"
-                loading="lazy"
+                :loading="i === 0 ? 'eager' : 'lazy'"
+                :fetchpriority="i === 0 ? 'high' : 'auto'"
               />
               <div class="caption" v-if="s.alt_text">{{ s.alt_text }}</div>
             </div>
@@ -70,7 +71,7 @@
         </a>
 
         <!-- เช็ควันว่าง -->
-        <a class="quick-item" href="#" @click.prevent="$refs.ck.open()">
+        <a class="quick-item" href="#" data-analytics-event="check_availability" @click.prevent="$refs.ck.open()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm1 4h-2v6l5 3 .9-1.8-3.9-2.2V7Z"
@@ -83,7 +84,7 @@
         </a>
 
         <!-- ติดต่อจอง -->
-        <button class="quick-item" type="button" @click.prevent="goPage()">
+        <button class="quick-item" type="button" data-analytics-event="click_booking" @click.prevent="goPage()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2Zm13 7H4v10h16V9Z"
@@ -98,7 +99,7 @@
 
       <div class="hero-text">
         <h1 class="title-site">
-          Dorata Hill <span class="nowrap">Khao Yai</span>
+          Dorata Hill <span class="nowrap">Khao Yai</span> — {{ t("home.seoHeading") }}
         </h1>
         <p class="tag">{{ t("home.heroTag") }}</p>
         <div class="cta">
@@ -133,7 +134,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -178,7 +179,7 @@
 
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -186,8 +187,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
 
             <RouterLink
@@ -223,7 +224,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -267,7 +268,7 @@
           </section>
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -275,8 +276,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
           </div>
         </article>
@@ -304,7 +305,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -349,7 +350,7 @@
 
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -357,8 +358,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
             <RouterLink :to="{ name: 'activities' }" class="link">{{
               t("common.details")
@@ -383,7 +384,7 @@
           <img v-if="r.image" :src="r.image" :alt="r.title" loading="lazy" />
           <div class="meta">
             <h3 v-if="r.title_th && lang === 'th'">{{ r.title_th }}</h3>
-            <h3 v-if="r.title_en && lang === 'en'">{{ r.title_en }}</h3>
+            <h3 v-if="(r.title_en || r.title_th) && lang === 'en'">{{ r.title_en || r.title_th }}</h3>
             <p class="desc" v-if="r.body_th && lang === 'th'">
               {{ r.body_th }}
             </p>
@@ -439,7 +440,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -517,7 +518,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -712,7 +713,7 @@
               <figure class="ph a">
                 <img
                   :src="imgAt(r, 0)"
-                  loading="eager"
+                  loading="lazy"
                   @error="onErr"
                   :alt="r.name + ' 1'"
                 />
@@ -756,7 +757,7 @@
           </section>
           <div class="meta">
             <h3 v-if="r.name_th && lang === 'th'">{{ r.name_th }}</h3>
-            <h3 v-if="r.name_en && lang === 'en'">{{ r.name_en }}</h3>
+            <h3 v-if="(r.name_en || r.name_th) && lang === 'en'">{{ r.name_en || r.name_th }}</h3>
             <p
               class="desc"
               v-if="r.description_th && lang === 'th'"
@@ -764,8 +765,8 @@
             ></p>
             <p
               class="desc"
-              v-if="r.description_en && lang === 'en'"
-              v-html="r.description_en"
+              v-if="(r.description_en || r.description_th) && lang === 'en'"
+              v-html="r.description_en || r.description_th"
             ></p>
           </div>
         </article>
@@ -921,9 +922,6 @@ const lang = computed(() => locale.value);
 const visiblePosts = computed(() =>
   Array.isArray(posts.value) ? posts.value : []
 );
-watch(locale, (v) => {
-  lang.value = v;
-});
 const atts = ref([]);
 const loadingAtt = ref(false);
 const errAtt = ref("");

@@ -17,6 +17,8 @@
     </footer> -->
   </div>
 
+  <AnalyticsConsent />
+
   <footer class="footer pt-3">
     <div class="container-fluid">
       <div
@@ -28,21 +30,22 @@
         "
       >
         © {{ year }} Soft by
-        <RouterLink
+        <a
           style="align-items: center; white-space: nowrap; display: flex"
           href="https://www.facebook.com/gigkaju.studio"
           target="_blank"
           rel="noopener">
           <img src="./assets/lgg.png" width="20" alt="logo" />
-          ɢɪɢᴀᴊᴜꜱᴛᴜᴅɪᴏ.</RouterLink>
+          ɢɪɢᴀᴊᴜꜱᴛᴜᴅɪᴏ.</a>
       </div>
     </div>
   </footer>
 </template>
 <script setup>
-import { RouterLink, RouterView } from "vue-router";
+import { RouterView } from "vue-router";
 import { onMounted } from "vue";
 import NavBar from "@/components/NavBar.vue";
+import AnalyticsConsent from "@/components/AnalyticsConsent.vue";
 import { useRouter } from 'vue-router'
 const router = useRouter();
 const logoImg = new URL("./assets/logo.jpg", import.meta.url).href;
